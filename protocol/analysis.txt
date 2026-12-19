@@ -1,0 +1,85 @@
+DiaGraph-AC analysis guide
+===========================
+
+Use Python 3.12 from the project root.
+
+    python -m pip install -r requirements.txt
+    export PYTHONPATH=code
+    python -m diagraph_ac --help
+
+The conda environment is defined in environment.yml. A container for the
+command line is available through code/Dockerfile.
+
+    conda env create -f environment.yml
+    conda activate diaphragm-mechanics
+
+    docker build -f code/Dockerfile -t diaphragm-study .
+    docker run --rm diaphragm-study
+
+Published measurements
+----------------------
+protocol/published_cohort.json holds aggregate descriptors from Tables 1 and
+4 and sections 4.1 and 4.3. Read the original PDF with Poppler on the host
+to check the printed values and reconcile the counts. The command writes
+published_cohort.json, printed_arithmetic.json and source_crosschecks.json.
+The last file compares the reported workflow, scan burden and phase-lag
+summaries with the corresponding denominators. Each check concerns the
+published figures and text only.
+
+    python -m diagraph_ac paper-check --paper manuscript.pdf --run runs/printed
+
+Individual-level measurements, original fold assignments and study weights
+are separate research materials. Summary counts alone cannot train the model.
+
+Local cohort
+------------
+Use a de-identified export in cohort. Supply participants.csv with regional
+means, or encounters.csv and clips.csv with separate screening and measurement
+records. See protocol/measurements.txt for fields and units. Keep raw data,
+identifiers, local column maps and run outputs outside the distributed files.
+
+    python -m diagraph_ac inspect --data cohort --run runs/site-a
+
+For clip-level records, inspect sweep completeness before fitting.
+
+    python -m diagraph_ac sweeps --data cohort --run runs/site-a
+
+Training and analysis
+---------------------
+Use complete retrospective Site A sweeps. A supplied Site A split takes
+priority over the seeded stratified split. The initial and full views share
+weights. The no-anatomy ablation uses a separate complete graph.
+
+    python -m diagraph_ac train --data cohort --run runs/site-a
+    python -m diagraph_ac evaluate --data cohort --run runs/site-a --figures
+
+To resume at an epoch boundary, repeat the training command with --resume.
+Use --device cuda for a supported GPU. For distributed training use a new run.
+
+    torchrun --standalone --nproc-per-node=2 -m diagraph_ac train --device cuda --data cohort --run runs/distributed
+
+Only the engineering group of protocol/sweep.yaml accepts command-line
+overrides. Apply the same options to training and evaluation. See
+protocol/decisions.json for settings outside the published specification.
+
+Evaluation index
+----------------
+evaluation_index.json identifies the active aggregate report. Complete
+reference sweeps support six paired comparisons in tables.json. Partial
+external records produce available_zones.json. The latter counts requested
+extensions and withholds each group estimate with unresolved measurements.
+The workflow audit uses logged actions from workflow.csv and the original
+screening denominator. Optional training totals belong in competency.csv.
+
+    python -m diagraph_ac audit --data cohort --run runs/history
+
+Compare a complete paired analysis with the original article at the printed
+resolution. The comparison covers Tables 1 to 4 and the linked text and
+figure values. Historical workflow fields require the separate workflow
+log. These comparisons require the matching manuscript digest.
+
+    python -m diagraph_ac compare --paper manuscript.pdf --run runs/site-a
+
+The project contains cohort-level research software only. Interpret each
+group together with its denominator, acquisition history and follow-up.
+The historical workflow analysis is observational.

@@ -1,0 +1,36 @@
+reported:
+  fraction: 0.8
+  learning_rate: 0.0007
+  weight_decay: 0.0005
+  batch_size: 128
+  dropout: 0.20
+  patience: 15
+  epochs: 100
+  seeds: 3
+  ablation_seeds: 2
+  adjacent: 0.55
+  distant: 0.18
+  bilateral: 0.75
+  entropy: 0.363
+  risk: 0.10
+  roc_draws: 600
+  point_draws: 500
+engineering:
+  split_seed: 371
+  model_seeds: [73, 229, 359]
+  resampling_seed: 1249
+  width: 32
+  clinical_width: 32
+  head_width: 64
+  bins: 10
+  short_loss_weight: 0.5
+  trees: 100
+  leaves: 15
+  tree_rate: 0.1
+  logistic_c: 1.0
+  precision: fp32
+  threads: 1
+  lag_scale_ms: 100.0
+  evaluation_batch: 256
+  duration_cut_days: 7.0
+  curve_step: 0.005

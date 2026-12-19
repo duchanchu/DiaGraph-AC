@@ -1,0 +1,19 @@
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+src_paths = ["code"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+[[tool.mypy.overrides]]
+module = ["sklearn.*","statsmodels.*","scipy.*","pandas.*","threadpoolctl.*"]
+ignore_missing_imports = true

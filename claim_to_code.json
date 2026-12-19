@@ -1,0 +1,445 @@
+{
+  "paper": "Predicting extubation failure from diaphragm mechanics through compute-adaptive anatomy-aware graph learning",
+  "scope": "Source statements and corresponding Python symbols. Mapping status covers implementation scope. Clinical outcome validation requires the original cohort.",
+  "reference_facts": "protocol/sweep.yaml reported group",
+  "engineering_defaults": "protocol/decisions.json and protocol/sweep.yaml engineering group",
+  "ambiguities": [
+    "The source omits loss, initialization seed values, layer widths, scaling, readout space, training tier weights, graph prior injection, score aggregation, binning, and exact patient membership.",
+    "Methods §4.3 uses at least at the entropy cutoff while Fig.5 and §2.3 use exceeds.",
+    "§2.4 calls the risk pattern monotone while Fig.3 and the printed values decrease between the fourth and fifth quintiles.",
+    "Fig.4 gives both phase means as 5.40 despite different escalation rates. Report 4 + 4 × escalation separately from the pooled figure.",
+    "§2.6 describes slope and AUROC limits as an off-switch. §4.5 describes recalibration. Both are recorded only as historical flags.",
+    "The reported 2.2 per 100 safety line is rounded. A direct comparison with the unrounded observed rate can cross it.",
+    "The article does not state how posterior and apposition measurements for non-escalated prospective encounters were made available for a paired full-sweep comparison."
+  ],
+  "claims": [
+    {
+      "id": "screen",
+      "source": "§4.1 pp.12–13",
+      "statement": "Adults, at least 24 h invasive ventilation, planned attempt. Exclude tracheostomy and death before attempt.",
+      "code": [
+        "code/diagraph_ac/enrolment.py::screen_failure",
+        "code/diagraph_ac/enrolment.py::read_register"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "endpoint",
+      "source": "§4.1 p.12",
+      "statement": "Reintubation within 48 hours. Require adequate follow-up for a negative.",
+      "code": [
+        "code/diagraph_ac/enrolment.py::endpoint"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "periods",
+      "source": "Fig.1 p.3, §4.1 p.13",
+      "statement": "Retrospective 2021–25, silent Jan–Jun and visible Jul–Oct 2026. A only for derivation. B and C external.",
+      "code": [
+        "code/diagraph_ac/enrolment.py::phase_for",
+        "code/diagraph_ac/enrolment.py::Register.flow",
+        "code/diagraph_ac/partition.py::partition",
+        "code/diagraph_ac/atlas.py::flow_figure"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "accrual",
+      "source": "§2.1, Fig.1, §4.1",
+      "statement": "Reported site and phase totals require the original consecutive registry.",
+      "code": [
+        "code/diagraph_ac/enrolment.py::Register.flow",
+        "code/diagraph_ac/accounting.py::check_flow"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "id": "holdout",
+      "source": "Fig.1 and §4.3 p.13",
+      "statement": "Stratified 80/20 split at Site A yields 971 derivation and 243 internal validation records from 1214.",
+      "code": [
+        "code/diagraph_ac/partition.py::partition",
+        "code/diagraph_ac/partition.py::Split.verify"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "measurements",
+      "source": "§4.2 p.13, Table 5 p.15",
+      "statement": "Average three clips per zone. Eight nodes with TF in percent, excursion in cm, end-expiratory thickness in mm and velocity in mm per second.",
+      "code": [
+        "code/diagraph_ac/sweeps.py::MECHANICS",
+        "code/diagraph_ac/sweeps.py::measured_clips",
+        "code/diagraph_ac/sweeps.py::reduce_clips"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "availability",
+      "source": "§4.2 p.13",
+      "statement": "Initial tier covers bilateral anterior and lateral, full tier adds posterior and apposition. Audit valid clips separately from triplicates.",
+      "code": [
+        "code/diagraph_ac/sweeps.py::Measurements.initial",
+        "code/diagraph_ac/sweep_audit.py::audit_sweeps",
+        "code/diagraph_ac/sweep_audit.py::missingness"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "bedside",
+      "source": "§4.3 p.13",
+      "statement": "14 inputs in the listed clinical order. No outcome, phase or site predictors.",
+      "code": [
+        "code/diagraph_ac/enrolment.py::CLINICAL",
+        "code/diagraph_ac/enrolment.py::clinical",
+        "code/diagraph_ac/anatomy.py::DiaphragmGraph.forward"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "normalization",
+      "source": "Engineering default for §4.3",
+      "statement": "Derivation population moments. Clinical columns separately, pooled zones by channel, constant scale replaced by one.",
+      "code": [
+        "code/diagraph_ac/sweeps.py::Transform.estimate",
+        "code/diagraph_ac/sweeps.py::Transform.apply"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "prior",
+      "source": "§4.2 p.13 and Fig.5 p.14",
+      "statement": "Prior 0.55 adjacent, 0.18 non-adjacent and 0.75 bilateral homologues with lag in ms. Within-side order follows the drawing.",
+      "code": [
+        "code/diagraph_ac/anatomy.py::layout",
+        "code/diagraph_ac/anatomy.py::EdgeAttention.weights",
+        "code/diagraph_ac/atlas.py::graph_figure"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "encoder",
+      "source": "§4.3 and Fig.5",
+      "statement": "Two-layer node perceptron with availability flag, two graph attention layers, two heads each. Mask omitted zones.",
+      "code": [
+        "code/diagraph_ac/anatomy.py::perceptron",
+        "code/diagraph_ac/anatomy.py::DiaphragmGraph.encode",
+        "code/diagraph_ac/anatomy.py::EdgeAttention.forward"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "pooling",
+      "source": "§4.3 p.13",
+      "statement": "Clinical embedding, mean, maximum, average absolute regional contrast and flattened node vectors.",
+      "code": [
+        "code/diagraph_ac/anatomy.py::regional_contrast",
+        "code/diagraph_ac/anatomy.py::summarize",
+        "code/diagraph_ac/anatomy.py::DiaphragmGraph.forward"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ablation",
+      "source": "Table 2 p.5, §4.3 p.14",
+      "statement": "Complete graph without lag for the no-anatomy ablation, two seeds.",
+      "code": [
+        "code/diagraph_ac/anatomy.py::layout",
+        "code/diagraph_ac/anatomy.py::EdgeAttention.weights",
+        "code/diagraph_ac/protocol.py::Study.seeds_for",
+        "code/diagraph_ac/fit.py::train_panel"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "comparators",
+      "source": "§2.2 p.4, Table 2 and §4.3",
+      "statement": "Clinical and clinical plus four means logistic models, histogram boosting on clinical plus all 32 regional values. Same derivation split.",
+      "code": [
+        "code/diagraph_ac/references.py::designs",
+        "code/diagraph_ac/references.py::references",
+        "code/diagraph_ac/comparisons.py::evaluate_models"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "schedule",
+      "source": "§4.3 pp.13–14",
+      "statement": "AdamW lr 0.0007, decay 0.0005, dropout 0.20, batch 128, up to 100 epochs, validation AUROC patience 15. Three primary seeds.",
+      "code": [
+        "code/diagraph_ac/fit.py::adam",
+        "code/diagraph_ac/fit.py::optimize_epoch",
+        "code/diagraph_ac/fit.py::fit_member",
+        "code/diagraph_ac/storage.py::History.stopped",
+        "code/diagraph_ac/protocol.py::Reported"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "objective",
+      "source": "Engineering default for §4.3, objective unspecified",
+      "statement": "Unweighted binary cross entropy with logits. Shared anatomical network, equal mixture of four-zone and full losses. Full loss alone for complete graph.",
+      "code": [
+        "code/diagraph_ac/acquisition.py::losses",
+        "code/diagraph_ac/fit.py::optimize_epoch"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "freeze",
+      "source": "§4.1 and §4.3",
+      "statement": "Select weights on internal validation only and reuse the fixed ensemble when evaluating prospective cohorts.",
+      "code": [
+        "code/diagraph_ac/storage.py::History.record",
+        "code/diagraph_ac/storage.py::read_training",
+        "code/diagraph_ac/fit.py::frozen_panel",
+        "code/diagraph_ac/comparisons.py::evaluate_models"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "routing",
+      "source": "§2.3 and Fig.5, §4.3 p.14",
+      "statement": "Use four zones first, score all eight only at entropy at least 0.363 nats. No prospective retuning. Compute mean zones and savings.",
+      "code": [
+        "code/diagraph_ac/acquisition.py::entropy",
+        "code/diagraph_ac/acquisition.py::escalation",
+        "code/diagraph_ac/acquisition.py::paired_batch",
+        "code/diagraph_ac/acquisition.py::Evaluation.burden"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "baseline",
+      "source": "Table 1 p.4",
+      "statement": "Group summaries by phase and event, mean with sample standard deviation or count with percentage.",
+      "code": [
+        "code/diagraph_ac/strata.py::baseline",
+        "code/diagraph_ac/strata.py::summary",
+        "code/diagraph_ac/article.py::baseline_cells"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ranking",
+      "source": "§4.4, Table 2, Fig.2 and Table 5",
+      "statement": "ROC area and PR area. Noninterpolated average precision is an engineering choice.",
+      "code": [
+        "code/diagraph_ac/endpoints.py::Outcomes.discrimination",
+        "code/diagraph_ac/endpoints.py::Outcomes.curve",
+        "code/diagraph_ac/atlas.py::discrimination",
+        "code/diagraph_ac/accounting.py::integrate_roc"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "calibration",
+      "source": "§4.4 pp.14–15 and Fig.2",
+      "statement": "Joint logistic intercept and slope, Brier score, ECE and reliability bins.",
+      "code": [
+        "code/diagraph_ac/endpoints.py::calibration",
+        "code/diagraph_ac/endpoints.py::calibration_bins",
+        "code/diagraph_ac/endpoints.py::logit_fit"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "utility",
+      "source": "Eq. (1) p.15, Table 3 p.6 and Fig.2",
+      "statement": "NB = TP/N − FP/N × t/(1−t). Decision curves include treat all and none. Sensitivity, specificity, PPV, NPV and alert burden at 0.10.",
+      "code": [
+        "code/diagraph_ac/endpoints.py::Counts.benefit",
+        "code/diagraph_ac/endpoints.py::Counts.statistics",
+        "code/diagraph_ac/endpoints.py::decision_curve",
+        "code/diagraph_ac/accounting.py::fractions"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "resampling",
+      "source": "§4.4 pp.14–15, Table 3",
+      "statement": "600 bootstrap resamples of AUROC and 500 of operating points with percentile intervals.",
+      "code": [
+        "code/diagraph_ac/resampling.py::bootstrap_area",
+        "code/diagraph_ac/resampling.py::bootstrap_operating",
+        "code/diagraph_ac/resampling.py::percentile"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "criteria",
+      "source": "§4.4 p.15 and §3 p.12",
+      "statement": "AUROC ≥0.80, lower bound >0.75, slope 0.80–1.20, coverage ≥0.90. NB gain 0.02 or sensitivity gain 0.02 at fixed specificity. Also examine equal alert count.",
+      "code": [
+        "code/diagraph_ac/endpoints.py::success_criteria",
+        "code/diagraph_ac/endpoints.py::meaningful_change",
+        "code/diagraph_ac/comparisons.py::prospective_contrasts"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "transport",
+      "source": "Fig.2 and Table 4 p.8",
+      "statement": "Separate internal, external, retrospective and prospective sites and periods. Compute gaps and site escalation.",
+      "code": [
+        "code/diagraph_ac/comparisons.py::compare_sites",
+        "code/diagraph_ac/comparisons.py::tables",
+        "code/diagraph_ac/accounting.py::check_phases",
+        "code/diagraph_ac/article.py::site_cells"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "heterogeneity",
+      "source": "§2.6 p.9 and §4.4 p.15",
+      "statement": "Discrimination by site, age 65, sex, SOFA 7, COPD, ventilation duration, TF and lag tertile. Duration cut is an engineering default.",
+      "code": [
+        "code/diagraph_ac/strata.py::membership",
+        "code/diagraph_ac/strata.py::subgroup_panel"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "mechanism",
+      "source": "§2.4 p.5, Fig.3 p.7 and §4.4",
+      "statement": "Phase-lag quintiles and tertiles within TF ≥25%, high vs low risk ratio, logistic odds ratio adjusting for age, sex, SOFA, RSBI, ventilation duration and mean TF.",
+      "code": [
+        "code/diagraph_ac/mechanism.py::phenotype",
+        "code/diagraph_ac/mechanism.py::adjusted_tertiles",
+        "code/diagraph_ac/mechanism.py::risk_groups",
+        "code/diagraph_ac/atlas.py::phenotype_plot"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "workflow",
+      "source": "§2.5, Fig.4 and §4.5",
+      "statement": "Separate logged risks, coverage, alert burden, time from clip, acknowledgement by 30 minutes and management changes from research scores.",
+      "code": [
+        "code/diagraph_ac/workflow.py::audit",
+        "code/diagraph_ac/workflow.py::action_counts",
+        "code/diagraph_ac/workflow.py::durations",
+        "code/diagraph_ac/atlas.py::operations_plot",
+        "code/diagraph_ac/concordance.py::agreement"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "cost",
+      "source": "§2.5 p.7, §3 p.11, §4.5",
+      "statement": "Staff minutes, USD 42 per hour, costs per encounter, alert and true alert, session pass counts after 90 minutes.",
+      "code": [
+        "code/diagraph_ac/workflow.py::staffing",
+        "code/diagraph_ac/competency.py::competency"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "safety",
+      "source": "§2.6 pp.8–9, §4.5 p.16",
+      "statement": "Aggregate missed failures and harm categories. Track duplicate cards, delays, transfer gaps and recorded linkage incidents.",
+      "code": [
+        "code/diagraph_ac/workflow.py::safety",
+        "code/diagraph_ac/workflow.py::audit",
+        "code/diagraph_ac/sweep_audit.py::missingness"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "monitor",
+      "source": "§2.6 and §4.5",
+      "statement": "Rolling 100 O/E outside 0.75–1.25, AUROC <0.80, slope <0.75, consecutive complete 14-day blocks below 0.70 and linkage flags. Historical audit only.",
+      "code": [
+        "code/diagraph_ac/surveillance.py::limits",
+        "code/diagraph_ac/surveillance.py::rolling_counts",
+        "code/diagraph_ac/surveillance.py::calendar_windows",
+        "code/diagraph_ac/surveillance.py::monitor"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "consistency",
+      "source": "Tables 1–4, pp.4–8",
+      "statement": "Extract printed table cells and independently bound feasible integer counts using printed precision.",
+      "code": [
+        "code/diagraph_ac/article.py::extract",
+        "code/diagraph_ac/article.py::Printed.compare",
+        "code/diagraph_ac/consistency.py::constraints",
+        "code/diagraph_ac/consistency.py::printed_consistency"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "clinical_results",
+      "source": "Tables 1–4 and Figs.1–4",
+      "statement": "Patient-level cohort, original model outputs and prospective log required to verify reported effects.",
+      "code": [
+        "code/diagraph_ac/article.py::reconcile",
+        "code/diagraph_ac/comparisons.py::tables",
+        "code/diagraph_ac/workflow.py::audit"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "id": "archive",
+      "source": "p.16 availability statements",
+      "statement": "Companion source, weights, original data dictionary, cohort and audit logs were not available for verification.",
+      "code": [],
+      "status": "BLOCKED"
+    },
+    {
+      "id": "integration",
+      "source": "Fig.5 and §4.5 p.16",
+      "statement": "Live bedside card, recommended actions and electronic record integration excluded by project scope.",
+      "code": [],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "aggregate_input",
+      "source": "Table 1 p.4, Table 4 p.8 and §§4.1,4.3 p.13",
+      "statement": "Read cohort totals and baseline descriptors directly from the supplied PDF. Compare local inputs without using published summaries to fit any model.",
+      "code": [
+        "code/diagraph_ac/accrual.py::published_cohort",
+        "code/diagraph_ac/accrual.py::measured_counts",
+        "code/diagraph_ac/accrual.py::cohort_comparison"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "patient_table",
+      "source": "§4.2 p.13 and availability statement p.16",
+      "statement": "Engineering input contract for pre-averaged measurements and an adjudicated endpoint. Source dictionary equivalence remains unknown.",
+      "code": [
+        "code/diagraph_ac/participants.py::ColumnMap",
+        "code/diagraph_ac/participants.py::read_participants",
+        "code/diagraph_ac/participants.py::region_means",
+        "code/diagraph_ac/partition.py::partition"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "prospective_extension",
+      "source": "§4.1–4.3 pp.13–14",
+      "statement": "Fit on retrospective A only. Later cohorts may be appended without refitting. Missing extensions block the affected summary. No eligibility denominator is inferred from included records.",
+      "code": [
+        "code/diagraph_ac/partition.py::Cohort.development_identity",
+        "code/diagraph_ac/acquisition.py::resolve_batch",
+        "code/diagraph_ac/observed.py::observed_analysis",
+        "code/diagraph_ac/observed.py::acquisition_summary"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "narrative",
+      "source": "§§2.3–2.6 pp.5–9, Figs. 3 and 4",
+      "statement": "Extract phase-specific acquisition, preserved thickening, safety, response and staffing summaries. Check their arithmetic against published denominators. Interpretation is limited to printed values.",
+      "code": [
+        "code/diagraph_ac/narrative.py::readings",
+        "code/diagraph_ac/crosschecks.py::SourceReview.results",
+        "code/diagraph_ac/narrative.py::narrative_comparison"
+      ],
+      "status": "PASS"
+    }
+  ]
+}

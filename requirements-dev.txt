@@ -1,0 +1,5 @@
+-r requirements.txt
+ruff==0.15.13
+black==26.5.1
+isort==8.0.1
+mypy==2.1.0

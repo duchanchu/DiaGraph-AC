@@ -1,0 +1,244 @@
+{
+  "algorithm": "SHA-256",
+  "excludes": [
+    "integrity_manifest.json"
+  ],
+  "files": {
+    ".dockerignore": {
+      "bytes": 133,
+      "sha256": "d5f9c944fb0b1f73db3a9353bdfbe78c76bee145394da2066c4b27bfb4c931f7"
+    },
+    ".gitignore": {
+      "bytes": 124,
+      "sha256": "9640d2ed610d66e85e9c227231223b93b00721eb0bea64ae6b6e5342bd3acb66"
+    },
+    ".pre-commit-config.yaml": {
+      "bytes": 179,
+      "sha256": "b614876e43f6c7a19511689709f8ca31e32b5d910460a9cc11e47aebf465ba62"
+    },
+    "NOTICE": {
+      "bytes": 953,
+      "sha256": "0a3965a3da95116b9c0d318fd2978622988bc6023e4bc6ea2f658bb2cc11b655"
+    },
+    "README.md": {
+      "bytes": 2235,
+      "sha256": "a79e8618d6e16b37f6459742127951dec8c3ec7521a9f7474bb8796cbcadf65d"
+    },
+    "claim_to_code.json": {
+      "bytes": 18530,
+      "sha256": "e184c3257ca4ae3c3d16e681b7baebebf6fd320e9af9304af0a7bac28cf18658"
+    },
+    "code/Dockerfile": {
+      "bytes": 402,
+      "sha256": "a9e4c06066158db2cf2dd712e3fb2fc67a89573cc90bcdbe9d3bf3039c372244"
+    },
+    "code/diagraph_ac/__init__.py": {
+      "bytes": 75,
+      "sha256": "28f5c41552b3e4eec6f3a886da209628dd9906fae9dee9054d154309cf50262b"
+    },
+    "code/diagraph_ac/__main__.py": {
+      "bytes": 8728,
+      "sha256": "8938605539ccf22b35992a96471cb5868fa4db921117e4f709eff0e1e5adb47b"
+    },
+    "code/diagraph_ac/accounting.py": {
+      "bytes": 9108,
+      "sha256": "9d43e273be287e0b47ecb28f55360c4c36c1a83af2f51b8fc7f49edfdce513ca"
+    },
+    "code/diagraph_ac/accrual.py": {
+      "bytes": 6205,
+      "sha256": "677183e65d2f83070b9ff788ba15599f580c69b5e79ff9fe4b7c151b85cd76d1"
+    },
+    "code/diagraph_ac/acquisition.py": {
+      "bytes": 3766,
+      "sha256": "b89b87913d5ed1488aa13db291c1a40eeb6d25b37db47bad050583f33246ad19"
+    },
+    "code/diagraph_ac/anatomy.py": {
+      "bytes": 5402,
+      "sha256": "308992fec939b4095e43e957bf03927a7ec85500dd66c554ebd6b1b27e4f45c3"
+    },
+    "code/diagraph_ac/article.py": {
+      "bytes": 6250,
+      "sha256": "b506f867f6665061b6b64816bf35f6813af78cb760dc8cc199c89ac89f75b8c0"
+    },
+    "code/diagraph_ac/atlas.py": {
+      "bytes": 11617,
+      "sha256": "10e239095f717e1719ff6024d9ddeb6dac222b9757b268b25c5fa709511be0d5"
+    },
+    "code/diagraph_ac/comparisons.py": {
+      "bytes": 6357,
+      "sha256": "4e97844902338ed10b554cb9760afc9f3d0f30983d18a42894d7d1ce9f5f7cdf"
+    },
+    "code/diagraph_ac/competency.py": {
+      "bytes": 1846,
+      "sha256": "734a9ff0aebc5f1541a03398dc9ec4237a9df138750bff253ebfc0f1ae7fd04e"
+    },
+    "code/diagraph_ac/concordance.py": {
+      "bytes": 4847,
+      "sha256": "1cc5fc97689c870c95d700d7b0e78bb8d96529fcf4a80d8e940fc9d79051502e"
+    },
+    "code/diagraph_ac/consistency.py": {
+      "bytes": 4611,
+      "sha256": "d4e11bdd61c3e1087ba90f2d4c8156f01544ea1ffa19d4d7e7367c01e48dfc9b"
+    },
+    "code/diagraph_ac/crosschecks.py": {
+      "bytes": 11929,
+      "sha256": "6658b5d00ab7be3366d0f2508091eebf1dd70cc42e15e90b7ef39c5117dffd34"
+    },
+    "code/diagraph_ac/disclosure.py": {
+      "bytes": 5137,
+      "sha256": "ee086544e3b069d61ef89800019bdb06adee8e508230c33c3112db96ce3ee095"
+    },
+    "code/diagraph_ac/endpoints.py": {
+      "bytes": 8530,
+      "sha256": "bfef47bc6ff15fd299fd941a293b80629e00a8a9ed0169dc93a0727c93ab5322"
+    },
+    "code/diagraph_ac/enrolment.py": {
+      "bytes": 6186,
+      "sha256": "6e0ea0767e32d311cad50da9184c8d140bb1fb934b83040df69de5f588251e4b"
+    },
+    "code/diagraph_ac/fit.py": {
+      "bytes": 4679,
+      "sha256": "07f7fafb59c37ddd84e20160d35f4375ba008cefdbe88293e23ab36b4a817c73"
+    },
+    "code/diagraph_ac/inspection.py": {
+      "bytes": 4937,
+      "sha256": "d498a41639bb68188cfc0d22a31a75273045adf591e44afc0ca6316b29905695"
+    },
+    "code/diagraph_ac/mechanism.py": {
+      "bytes": 4140,
+      "sha256": "c130983552f378359f134733cfcd03278ca25b0d0d86874639ef58b56ddbf528"
+    },
+    "code/diagraph_ac/narrative.py": {
+      "bytes": 10977,
+      "sha256": "19bc065f20519779613bfb19cd6c6a90d739bb5e7e541a6c379610520099a615"
+    },
+    "code/diagraph_ac/observed.py": {
+      "bytes": 2585,
+      "sha256": "cfb9e9f08659af788d9a7cc18f1c1cba1b28c7e513c38c2081b52e434256240e"
+    },
+    "code/diagraph_ac/parallel.py": {
+      "bytes": 1963,
+      "sha256": "1ed7d548da84a03351c5915874aa228d46060a032a0ecc71976c2cfafae305bb"
+    },
+    "code/diagraph_ac/participants.py": {
+      "bytes": 6191,
+      "sha256": "03db8f79f9194bcb0ff7d548da549fc9b889f8564f2b2b01a0f7afaa8f2e7148"
+    },
+    "code/diagraph_ac/partition.py": {
+      "bytes": 5094,
+      "sha256": "1bd30593cc287990d3c7a76523b413943f714dc4d09892feb182606c256cdf56"
+    },
+    "code/diagraph_ac/protocol.py": {
+      "bytes": 4175,
+      "sha256": "24e2cc6161eb2715a4fe39e98cd388837fbb897a8c47c114f82a3faf72591d32"
+    },
+    "code/diagraph_ac/records.py": {
+      "bytes": 3086,
+      "sha256": "cd277f14d9943057a486da32323290dcb62bd22a204b9edae50938063f0830de"
+    },
+    "code/diagraph_ac/references.py": {
+      "bytes": 1948,
+      "sha256": "37f4581f5394cd0afedd11b9c8a2c8644d472877d96802c90b048b7237e44063"
+    },
+    "code/diagraph_ac/resampling.py": {
+      "bytes": 2322,
+      "sha256": "500423de4add5cdd8e3ee59e89a6272250734bae25209ce11e5a2232e5fe1c3c"
+    },
+    "code/diagraph_ac/storage.py": {
+      "bytes": 3335,
+      "sha256": "397c041209c2025d0808971b1ff2522f1ea21ca8bcfa23aa71f28f95bd132da0"
+    },
+    "code/diagraph_ac/strata.py": {
+      "bytes": 3534,
+      "sha256": "3e01aa6cc9714ce2feaf080be92fca465493b7dc49505d0c9c7d72b96eb0968e"
+    },
+    "code/diagraph_ac/surveillance.py": {
+      "bytes": 3711,
+      "sha256": "9c22f05e320c0c5bd017b422dccac956099f033263c98e009ed6ad89189399aa"
+    },
+    "code/diagraph_ac/sweep_audit.py": {
+      "bytes": 5463,
+      "sha256": "a110beca40220fa37e19e5221ad63fcd729c20fea2ddf353916ba5174e9acbcb"
+    },
+    "code/diagraph_ac/sweeps.py": {
+      "bytes": 5465,
+      "sha256": "a7f9dbad0ff2ecef45ad504239fb2a61a5737436b0f081384bc7bf855441a4a2"
+    },
+    "code/diagraph_ac/workflow.py": {
+      "bytes": 8985,
+      "sha256": "bd49db05fe0a7a6913127da04169c44eb92462e50cbc5b42092fbb815eb7be68"
+    },
+    "code/quality.py": {
+      "bytes": 11406,
+      "sha256": "b88dd8e11ab777328403e14032eb25ccd4aa2b8805c5b8e0adbe81dfbd744fa6"
+    },
+    "code/release_review.py": {
+      "bytes": 13262,
+      "sha256": "043a623963b0c253b5ceec8f4f448efdf649a3bcd9ae1dba5cea32ae2608c98d"
+    },
+    "dataset_urls.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "environment.yml": {
+      "bytes": 101,
+      "sha256": "eb3bd61a6c9b8bf432bfad0bd296a6a68d3367fe5a5155625d53e5e82fa0bbaa"
+    },
+    "protocol/analysis.txt": {
+      "bytes": 3781,
+      "sha256": "c280ddd3bdd9f3891a4f259e7681f8216011004d4db9602d676e2b2f6fbe5f33"
+    },
+    "protocol/decisions.json": {
+      "bytes": 3221,
+      "sha256": "d0d242dd2e3da5908e59af73d5cca8e4fa195f7954f54327e921331e9c11f6e7"
+    },
+    "protocol/measurements.txt": {
+      "bytes": 8075,
+      "sha256": "8a6fea20f34fb034df10c11c496b3dcc5ac9498f944269de5ae3236ba28cbc15"
+    },
+    "protocol/published_cohort.json": {
+      "bytes": 8479,
+      "sha256": "d03d8c9e4f8de88dc54be5475a07212806a4a18be8c689d506b5903a2f544c81"
+    },
+    "protocol/sweep.yaml": {
+      "bytes": 638,
+      "sha256": "149765d83f241d9f7905a19fd114e5855faf21eef9ed10803cf954a5e0f4ad82"
+    },
+    "pyproject.toml": {
+      "bytes": 368,
+      "sha256": "ae3f6375109ca13164f20cccb02c483bef10b3c5c8c13f51a3f3f388e18552c2"
+    },
+    "requirements-dev.txt": {
+      "bytes": 73,
+      "sha256": "157960666bbf9130036b38cd23767a0b048600405b8aabbbbfbe58d7114d2e82"
+    },
+    "requirements.txt": {
+      "bytes": 165,
+      "sha256": "1c091c33fa5a32d978861a0045e608a07b7bf11d52f6a0eed9b5389d7574580e"
+    },
+    "study_context.json": {
+      "bytes": 627,
+      "sha256": "152a6fd1f92694171c9ed1f9e43eda2bd93ef1d91f1516f9269a0181daf074ec"
+    },
+    "verification_report.json": {
+      "bytes": 15707,
+      "sha256": "e4b1b1fb3b502e20dbe76c9df9db247790f8ad150896bd28a764440ead4ae07d"
+    }
+  },
+  "inspection": {
+    "checks": {
+      "black": "PASS",
+      "isort": "PASS",
+      "ruff": "PASS",
+      "typing": "PASS"
+    },
+    "comments": 0,
+    "findings": [],
+    "function_bodies": 287,
+    "modules": 34,
+    "python_files": 36,
+    "status": "PASS",
+    "substantive_lines": 4536
+  },
+  "line_rule": "Python rows carrying a name, number or string token"
+}

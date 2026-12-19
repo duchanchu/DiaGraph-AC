@@ -1,0 +1,15 @@
+Research source
+Predicting extubation failure from diaphragm mechanics through compute-adaptive anatomy-aware graph learning
+Research manuscript, 23 pages. Source digest in study_context.json.
+Method references use its original section, equation, figure and table numbers.
+The supplied work and any companion records remain subject to their owners'
+terms. No transfer of rights, data permissions or original software license is
+asserted here. No third-party code, patient data or model weights are bundled.
+
+External dependencies
+PyTorch, NumPy, SciPy, pandas, scikit-learn, statsmodels, Matplotlib, OmegaConf,
+PyYAML and threadpoolctl are obtained separately. Their copyright,
+licenses, bundled notices and attribution terms remain with the respective
+distributions. Poppler is invoked separately for optional PDF checks. The
+study cites graph attention [21], AdamW [61], bootstrap analysis [49,67],
+gradient boosting [43,64] and decision curves [47].

@@ -1,0 +1,589 @@
+{
+  "status": "PARTIALLY_VERIFIED",
+  "scope": "Source tables, method correspondence and software integrity. No participant-level clinical validation.",
+  "source_review": {
+    "source_sha256": "0e76da71d1583c8f704e0f03edb82a4fde11e1218e70b9278ba6b17efd4a633d",
+    "pages": 23,
+    "mapped_claims": {
+      "PASS": 35,
+      "BLOCKED": 3,
+      "NOT_RUN": 1
+    },
+    "numeric_cells": {
+      "status": "PASS",
+      "counts_by_table": {
+        "1": 120,
+        "2": 36,
+        "3": 50,
+        "4": 24
+      },
+      "total": 230
+    },
+    "internal_arithmetic": {
+      "baseline_percentages": [
+        {
+          "field": "male",
+          "outcome": "failure",
+          "status": "PASS"
+        },
+        {
+          "field": "copd",
+          "outcome": "failure",
+          "status": "PASS"
+        },
+        {
+          "field": "heart_failure",
+          "outcome": "failure",
+          "status": "PASS"
+        },
+        {
+          "field": "neuromuscular",
+          "outcome": "failure",
+          "status": "PASS"
+        },
+        {
+          "field": "male",
+          "outcome": "no_failure",
+          "status": "PASS"
+        },
+        {
+          "field": "copd",
+          "outcome": "no_failure",
+          "status": "PASS"
+        },
+        {
+          "field": "heart_failure",
+          "outcome": "no_failure",
+          "status": "PASS"
+        },
+        {
+          "field": "neuromuscular",
+          "outcome": "no_failure",
+          "status": "PASS"
+        }
+      ],
+      "by_table": {
+        "1": 120,
+        "2": 36,
+        "3": 50,
+        "4": 24
+      },
+      "escalation_counts": [
+        {
+          "item": "A",
+          "possible": [
+            159
+          ],
+          "status": "PASS",
+          "total": 477
+        },
+        {
+          "item": "B",
+          "possible": [
+            137
+          ],
+          "status": "PASS",
+          "total": 387
+        },
+        {
+          "item": "C",
+          "possible": [
+            100
+          ],
+          "status": "PASS",
+          "total": 266
+        }
+      ],
+      "events": 144,
+      "extracted": 230,
+      "model_counts": {
+        "adaptive": {
+          "conflicting_measures": [],
+          "possible_counts": [
+            {
+              "fn": 25,
+              "fp": 283,
+              "tn": 703,
+              "tp": 119
+            }
+          ],
+          "status": "PASS"
+        },
+        "anatomical": {
+          "conflicting_measures": [],
+          "possible_counts": [
+            {
+              "fn": 26,
+              "fp": 282,
+              "tn": 704,
+              "tp": 118
+            }
+          ],
+          "status": "PASS"
+        },
+        "complete": {
+          "conflicting_measures": [],
+          "possible_counts": [
+            {
+              "fn": 31,
+              "fp": 275,
+              "tn": 711,
+              "tp": 113
+            }
+          ],
+          "status": "PASS"
+        },
+        "global": {
+          "conflicting_measures": [],
+          "possible_counts": [
+            {
+              "fn": 25,
+              "fp": 343,
+              "tn": 643,
+              "tp": 119
+            }
+          ],
+          "status": "PASS"
+        },
+        "histogram": {
+          "conflicting_measures": [],
+          "possible_counts": [
+            {
+              "fn": 43,
+              "fp": 245,
+              "tn": 741,
+              "tp": 101
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "prospective_n": 1130,
+      "scope": "Internal arithmetic of printed cells only. Exact integer feasibility within half the printed unit.",
+      "site_counts": {
+        "A": {
+          "conflicting_measures": [],
+          "possible_counts": [
+            {
+              "fn": 6,
+              "fp": 109,
+              "tn": 309,
+              "tp": 53
+            }
+          ],
+          "status": "PASS"
+        },
+        "B": {
+          "conflicting_measures": [],
+          "possible_counts": [
+            {
+              "fn": 11,
+              "fp": 103,
+              "tn": 237,
+              "tp": 36
+            }
+          ],
+          "status": "PASS"
+        },
+        "C": {
+          "conflicting_measures": [],
+          "possible_counts": [
+            {
+              "fn": 8,
+              "fp": 71,
+              "tn": 157,
+              "tp": 30
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "site_pooling": "PASS"
+    },
+    "interpretation": "Printed-cell feasibility checks are independent of any model run. See claim_to_code.json for inconsistent prose and unresolved design choices.",
+    "aggregate_reference": {
+      "status": "PASS",
+      "file": "protocol/published_cohort.json",
+      "cohort_counts": 23,
+      "baseline_cells": 120,
+      "cross_checks": {
+        "derivation_holdout": "PASS",
+        "phase_events": "PASS",
+        "phase_n": "PASS",
+        "prospective_outcomes": "PASS",
+        "retrospective_centres": "PASS",
+        "retrospective_outcomes": "PASS",
+        "screening": "PASS",
+        "site_events": "PASS",
+        "site_n": "PASS"
+      },
+      "sha256": "d03d8c9e4f8de88dc54be5475a07212806a4a18be8c689d506b5903a2f544c81",
+      "scope": "Source extraction verified against the supplied PDF. No patient-level source file was available."
+    },
+    "narrative_arithmetic": {
+      "checks": {
+        "acknowledgements": {
+          "status": "PASS"
+        },
+        "action_categories": {
+          "changed": 65,
+          "status": "PASS",
+          "total": 65
+        },
+        "adjusted_interval_order": {
+          "status": "PASS"
+        },
+        "burden.prospective.fraction_saved": {
+          "calculated": [
+            32.47787610619469
+          ],
+          "printed": "32.5%",
+          "status": "PASS"
+        },
+        "burden.prospective.mean_zones": {
+          "calculated": [
+            5.401769911504425
+          ],
+          "printed": "5.4",
+          "status": "PASS"
+        },
+        "burden.silent.mean_zones": {
+          "extensions": [
+            209
+          ],
+          "figure": "5.40",
+          "mean_zones": [
+            5.366013071895424
+          ],
+          "phase_n": 612,
+          "status": "FAIL"
+        },
+        "burden.visible.mean_zones": {
+          "extensions": [
+            187
+          ],
+          "figure": "5.40",
+          "mean_zones": [
+            5.444015444015444
+          ],
+          "phase_n": 518,
+          "status": "FAIL"
+        },
+        "classified_misses": {
+          "categories": {
+            "delayed": 7,
+            "prolonged": 1,
+            "uncomplicated": 13,
+            "vasopressor": 4
+          },
+          "status": "PASS"
+        },
+        "common_staff_cost": {
+          "implied_bounds": {
+            "minutes_per_encounter": [
+              3203.55,
+              3282.65
+            ],
+            "total_hours": [
+              3240.3,
+              3244.5
+            ],
+            "total_usd": [
+              3242.5,
+              3243.5
+            ],
+            "usd_per_alert": [
+              3242.13,
+              3246.15
+            ],
+            "usd_per_encounter": [
+              3237.45,
+              3248.75
+            ],
+            "usd_per_true_alert": [
+              3242.155,
+              3243.345
+            ]
+          },
+          "maximum_usd": 3243.345,
+          "minimum_usd": 3242.5,
+          "status": "PASS"
+        },
+        "decision_quartiles": {
+          "status": "PASS"
+        },
+        "eligible_population": {
+          "status": "PASS"
+        },
+        "excluded.outside_window": {
+          "review": 34,
+          "screening": 34,
+          "status": "PASS"
+        },
+        "excluded.sweep_incomplete": {
+          "review": 41,
+          "screening": 41,
+          "status": "PASS"
+        },
+        "excluded.transfer_failure": {
+          "review": 27,
+          "screening": 27,
+          "status": "PASS"
+        },
+        "extensions": {
+          "phase_totals": [
+            396
+          ],
+          "pooled": [
+            395,
+            396
+          ],
+          "site_totals": [
+            396
+          ],
+          "status": "PASS"
+        },
+        "failure_total": {
+          "status": "PASS"
+        },
+        "nondecreasing_quintiles": {
+          "declines_after": [
+            4
+          ],
+          "percentages": [
+            "2.7%",
+            "7.5%",
+            "14.2%",
+            "19.9%",
+            "19.5%"
+          ],
+          "status": "FAIL"
+        },
+        "phase_denominators": {
+          "joint_solutions": 0,
+          "possible": {
+            "silent": [
+              648
+            ],
+            "visible": []
+          },
+          "status": "FAIL"
+        },
+        "phase_misses": {
+          "status": "PASS"
+        },
+        "preserved_failures": {
+          "joint": [
+            [
+              4,
+              9,
+              13
+            ]
+          ],
+          "per_tertile": [
+            [
+              4
+            ],
+            [
+              9
+            ],
+            [
+              13
+            ]
+          ],
+          "status": "PASS"
+        },
+        "preserved_risk_ratio": {
+          "calculated": [
+            3.25
+          ],
+          "printed": "3.25",
+          "status": "PASS"
+        },
+        "preserved_total": {
+          "sizes": [
+            237,
+            236,
+            237
+          ],
+          "status": "PASS"
+        },
+        "scored_population": {
+          "status": "PASS"
+        },
+        "scored_total": {
+          "status": "PASS"
+        },
+        "table_three_vs_workflow": {
+          "counts": {
+            "fn": 25,
+            "fp": 283,
+            "tn": 703,
+            "tp": 119
+          },
+          "status": "PASS"
+        },
+        "visible_population": {
+          "status": "PASS"
+        },
+        "workflow.alerts_per_site_day": {
+          "calculated_in_printed_units": 0.4407894736842105,
+          "denominator": 912,
+          "numerator": 402,
+          "printed": "0.45",
+          "source_page": 7,
+          "status": "FAIL"
+        },
+        "workflow.per_site_month.alerts": {
+          "calculated_in_printed_units": 13.4,
+          "denominator": 30,
+          "numerator": 402,
+          "printed": "13.4",
+          "source_page": 7,
+          "status": "PASS"
+        },
+        "workflow.per_site_month.scored": {
+          "calculated_in_printed_units": 37.666666666666664,
+          "denominator": 30,
+          "numerator": 1130,
+          "printed": "37.7",
+          "source_page": 7,
+          "status": "PASS"
+        },
+        "workflow.pooled.alert_rate_per_100": {
+          "calculated_in_printed_units": 35.575221238938056,
+          "denominator": 1130,
+          "numerator": 40200,
+          "printed": "35.6",
+          "source_page": 7,
+          "status": "PASS"
+        },
+        "workflow.pooled.coverage": {
+          "calculated_in_printed_units": 91.72077922077922,
+          "denominator": 1232,
+          "numerator": 1130,
+          "printed": "91.7%",
+          "source_page": 7,
+          "status": "PASS"
+        },
+        "workflow.pooled.operating.false_alerts_per_100": {
+          "calculated_in_printed_units": 25.04424778761062,
+          "denominator": 1130,
+          "numerator": 28300,
+          "printed": "25.0",
+          "source_page": 8,
+          "status": "PASS"
+        },
+        "workflow.pooled.review_fraction": {
+          "calculated_in_printed_units": 58.95522388059702,
+          "denominator": 402,
+          "numerator": 237,
+          "printed": "59.0%",
+          "source_page": 7,
+          "status": "PASS"
+        },
+        "workflow.pooled.safety.missed_per_100": {
+          "calculated_in_printed_units": 2.2123893805309733,
+          "denominator": 1130,
+          "numerator": 2500,
+          "printed": "2.2",
+          "source_page": 8,
+          "status": "PASS"
+        },
+        "workflow.response.actions_per_thousand.airway_plan": {
+          "calculated_in_printed_units": 28.957528957528957,
+          "denominator": 518,
+          "numerator": 15000,
+          "printed": "29",
+          "source_page": 7,
+          "status": "PASS"
+        },
+        "workflow.response.actions_per_thousand.defer": {
+          "calculated_in_printed_units": 34.74903474903475,
+          "denominator": 518,
+          "numerator": 18000,
+          "printed": "35",
+          "source_page": 7,
+          "status": "PASS"
+        },
+        "workflow.response.actions_per_thousand.imaging": {
+          "calculated_in_printed_units": 46.33204633204633,
+          "denominator": 518,
+          "numerator": 24000,
+          "printed": "46",
+          "source_page": 7,
+          "status": "PASS"
+        },
+        "workflow.response.actions_per_thousand.other": {
+          "calculated_in_printed_units": 15.444015444015443,
+          "denominator": 518,
+          "numerator": 8000,
+          "printed": "15",
+          "source_page": 7,
+          "status": "PASS"
+        },
+        "workflow.response.changed_fraction": {
+          "calculated_in_printed_units": 12.548262548262548,
+          "denominator": 518,
+          "numerator": 65,
+          "printed": "12.5%",
+          "source_page": 7,
+          "status": "PASS"
+        },
+        "workflow.response.fraction_acknowledged": {
+          "calculated_in_printed_units": 79.14438502673796,
+          "denominator": 187,
+          "numerator": 148,
+          "printed": "79.1%",
+          "source_page": 7,
+          "status": "PASS"
+        },
+        "workflow.response.per_thousand": {
+          "calculated_in_printed_units": 125.48262548262548,
+          "denominator": 518,
+          "numerator": 65000,
+          "printed": "126",
+          "source_page": 7,
+          "status": "FAIL"
+        }
+      },
+      "readings_by_page": {
+        "5": 20,
+        "7": 46,
+        "8": 11,
+        "9": 7
+      },
+      "scope": "Consistency of published aggregate quantities at their printed precision.",
+      "summary": {
+        "FAIL": 6,
+        "PASS": 35
+      }
+    },
+    "scope_of_differences": [
+      "Figure 4 labels each phase at the pooled mean. The four-or-eight rule implies different phase means at the printed escalation rates.",
+      "Section 2.4 describes a monotonic pattern. The last quintile has a lower printed risk than the fourth.",
+      "Coverage assumes the stated phase totals and integer eligible counts with nearest-unit rounding. The visible percentage cannot be reconciled under these assumptions.",
+      "Daily alerts use the 304 calendar days from January through October across three sites. A 30-day month yields a different rounded rate.",
+      "Changes per thousand use the exact fraction of documented changes divided by all visible encounters."
+    ]
+  },
+  "checks": {
+    "paper_participant_data": "BLOCKED",
+    "official_source_equivalence": "BLOCKED",
+    "published_effect_sizes": "BLOCKED",
+    "historical_clinical_audit": "BLOCKED",
+    "prospective_patient_validation": "BLOCKED",
+    "docker_build": "BLOCKED",
+    "multi_process_run": "NOT_RUN",
+    "cuda": "NOT_RUN",
+    "bf16": "NOT_RUN",
+    "clinical_integration": "NOT_RUN",
+    "official_column_mapping": "BLOCKED",
+    "printed_cohort_reference": "PASS",
+    "source_arithmetic_agreement": "FAIL"
+  },
+  "limitations": [
+    "The manuscript provides aggregate summaries. The original participant records, dictionary, split assignments and trained weights were unavailable.",
+    "Model settings absent from the source are documented in protocol/decisions.json."
+  ]
+}

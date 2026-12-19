@@ -1,0 +1,15 @@
+{
+  "title": "Predicting extubation failure from diaphragm mechanics through compute-adaptive anatomy-aware graph learning",
+  "paper_sha256": "0e76da71d1583c8f704e0f03edb82a4fde11e1218e70b9278ba6b17efd4a633d",
+  "primary_datasets": [
+    {
+      "name": "Pooled de-identified A–C ICU records, ultrasound measurements and workflow audit",
+      "period": "2021–25 retrospective and January–October 2026 prospective",
+      "location": "§4.1 pp.12–13, p.16",
+      "version": null,
+      "license": null,
+      "access": "Unavailable for verification",
+      "confidence": "HIGH for cohort definition only"
+    }
+  ]
+}

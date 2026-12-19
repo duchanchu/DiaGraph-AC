@@ -1,0 +1,126 @@
+Measurement contract for the offline study
+
+UTF-8 CSV with a header. Column order is free. Duplicate and extra columns fail
+validation. Codes are local opaque strings, up to 48 letters, digits, hyphens or
+underscores. Supply no names, direct identifiers, addresses or free text.
+Binary fields use 0 or 1. Decimal values use a period. The column names and
+coding conventions here are engineering defaults.
+
+participants.csv
+----------------
+One row per included encounter. This is a local interchange format for an
+already screened, de-identified cohort. The source archive's headers remain
+unverified. The required CSV header is
+
+encounter,site,phase,reintubated_48h,lag_ms,age,male,bmi,sofa,rsbi,pf_ratio,paco2,ventilation_days,copd,heart_failure,neuromuscular,fluid_l,sedation,cuff_leak,R_anterior_tf_pct,R_anterior_excursion_cm,R_anterior_tee_mm,R_anterior_velocity_mm_s,R_lateral_tf_pct,R_lateral_excursion_cm,R_lateral_tee_mm,R_lateral_velocity_mm_s,R_posterior_tf_pct,R_posterior_excursion_cm,R_posterior_tee_mm,R_posterior_velocity_mm_s,R_apposition_tf_pct,R_apposition_excursion_cm,R_apposition_tee_mm,R_apposition_velocity_mm_s,L_anterior_tf_pct,L_anterior_excursion_cm,L_anterior_tee_mm,L_anterior_velocity_mm_s,L_lateral_tf_pct,L_lateral_excursion_cm,L_lateral_tee_mm,L_lateral_velocity_mm_s,L_posterior_tf_pct,L_posterior_excursion_cm,L_posterior_tee_mm,L_posterior_velocity_mm_s,L_apposition_tf_pct,L_apposition_excursion_cm,L_apposition_tee_mm,L_apposition_velocity_mm_s
+
+Supply site A, B or C and phase retrospective, silent or visible. Use a binary
+reintubated_48h outcome already adjudicated over the paper's 48-hour window.
+No event time, visit date or screening decision is reconstructed. Person is
+optional. When a person field is absent, repeat-person checks are unavailable.
+The optional split field accepts derivation or internal on every retrospective
+Site A row and is blank elsewhere. Site A assignments must preserve the stated
+80/20 sizes. Without this field the split is stratified with the engineering seed.
+
+Each regional block holds the four means across three quiet-breathing clips, with units
+defined below for clips.csv. Only an entirely absent zone can be left blank.
+Keep all headers. Zero is a measured value, never a missingness convention.
+Keep lag_ms separate from the regional means. The initial lag must be available
+independently of the posterior and apposition measurements.
+
+If local headers or category labels differ, place columns.json beside the table.
+Map canonical fields to actual headers. Supply every observed label for each
+translated category. Any unselected extra column must be declared in ignore.
+Strip direct identifiers before export, including from ignored fields.
+Convert units before import using the local dictionary. The input reader
+never infers clinical units or outcome polarity from the observed distribution.
+A table of scored records alone lacks a screening denominator. Its eligible
+counts, coverage and exclusion counts remain unknown. Use the separate raw
+registry route for time-resolved audit. Keep the two exports in separate
+directories. In all cases, inspect requires retrospective Site A rows.
+
+encounters.csv
+--------------
+encounter,person,site,year,month,day,planned,tracheostomy,died_before,followup_h,reintubation_h,disposition,lag_ms,age,male,bmi,sofa,rsbi,pf_ratio,paco2,ventilation_days,copd,heart_failure,neuromuscular,fluid_l,sedation,cuff_leak
+
+One row per screened encounter. The person code permits cross-partition overlap
+checks. Adjudicate repeat persons before analysis. Site is A, B or C. Retrospective
+years span 2021 through 2025 and leave day empty. For January through October
+2026, day is a zero-based offset from January 1 and must agree with month.
+The silent phase ends in June. Use a complete prospective eligibility register.
+
+planned, tracheostomy and died_before are binary. Hours are elapsed from planned
+extubation. Leave reintubation_h empty if there was no observed event. Require
+48 hours of observation for negative outcomes. A positive at exactly hour 48
+counts. The retrospective disposition for eligible rows is included. Prospective
+values are included, sweep_incomplete, outside_window and transfer_failure.
+Only included rows need complete clinical measurements and outcome data.
+
+lag_ms measures the absolute right-left offset of M-mode peak thickening. It is
+supplied in milliseconds. Establish that it is available before the initial
+decision. A value computed using later clips would leak acquisition information.
+
+The predictor order starts at age. Units and conventions follow.
+    age                  years
+    male                 binary
+    bmi                  kilograms per square metre
+    sofa                 Sequential Organ Failure Assessment score
+    rsbi                 rapid shallow breathing index
+    pf_ratio             PaO2 divided by FiO2, mmHg
+    paco2                arterial carbon dioxide pressure, mmHg
+    ventilation_days     elapsed days, >= 1 for eligibility
+    copd                 binary
+    heart_failure        binary
+    neuromuscular        binary
+    fluid_l              signed fluid balance in litres
+    sedation             numerical level using one consistent source scale
+    cuff_leak            numerical nonnegative measurement on a common scale
+
+clips.csv
+---------
+encounter,side,zone,clip,valid,tf_pct,excursion_cm,tee_mm,velocity_mm_s
+
+Only eligible encounter codes belong in this table. Use R and L, and anterior,
+lateral, posterior or apposition. Number the quiet-breathing clips 1, 2, 3
+within each zone. valid is binary. Invalid clips can have empty measurements.
+TF is thickening fraction in percentage points. DE is excursion in cm. TEE is
+positive end-expiratory thickness in mm. Vthick is inspiratory thickening
+velocity in mm per second. The program reads extracted measurements. There is
+no image segmentation or video processing. The prospective comparison requires
+a separately observed eight-zone reference even when only four were used.
+
+workflow.csv
+------------
+encounter,logged_risk,zones,seconds,review,ack_min,action,action_min,course,arrest,death,duplicates,blocked_link,wrong_person,minutes
+
+Optional for paired evaluation. Required for historical audit. Use one record
+per scored prospective encounter, preserving chronological order within days.
+logged_risk lies in [0,1]. zones is 4 or 8. seconds measures final clip to display.
+review indicates prior review. ack_min measures minutes from alert to
+acknowledgement. action_min is time to first documented action. Leave missing
+timestamps blank. No acknowledgement or response may be attached to a silent or
+below-threshold entry. Use none, imaging, defer, airway_plan or other for action.
+Use none for course except on missed failures. Their categories are uncomplicated,
+delayed, vasopressor, prolonged or other. The first two denote uncomplicated
+reintubation within 12 hours and delayed reintubation at 12–24 hours. Prolonged
+denotes ventilation beyond seven days. arrest, death, blocked_link and
+wrong_person are binary. A blocked link differs from an actual linkage error.
+duplicates counts additional cards. minutes measures staff time per scored case.
+The audit assumes a complete January–October period across three sites.
+
+competency.csv
+--------------
+site,session_minutes,participants,first_pass,passed_after_repeat
+
+Optional aggregate training totals. Use one pooled row or one row per reporting
+site. session_minutes is 90. passed_after_repeat is the cumulative count of
+successful participants. No staff records are needed.
+
+Metrics
+-------
+AUROC uses pair ranking with half credit for ties. AUPRC uses average precision.
+ECE is the frequency-weighted absolute discrepancy within equal-width risk bins.
+PPV and NPV use the positive and negative classification denominators. NB(t) uses the
+threshold odds t divided by one minus t. Undefined denominators are null.
+The pooled data and workflow denominators are distinct. A logged four-zone
+acquisition cannot establish that unobserved zones were normal.

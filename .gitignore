@@ -1,0 +1,15 @@
+__pycache__/
+.*_cache/
+runs/
+cohort/
+*.pt
+*.csv
+*.egg-info/
+.venv/
+columns.json
+*.log
+*.parquet
+*.xlsx
+*.dcm
+.env
+.DS_Store
